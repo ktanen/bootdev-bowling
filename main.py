@@ -1,8 +1,7 @@
 import os
 os.environ["SDL_AUDIODRIVER"] = "dummy"
-
 import pygame
-import math
+from box2d import World
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT, \
 BALL_STARTING_X_POS, BALL_STARTING_Y_POS, \
 PIN_DECK_STARTING_X_POS, PIN_DECK_STARTING_Y_POS, \
@@ -30,7 +29,7 @@ def main():
     pin_deck =  PinDeck(PIN_DECK_STARTING_X_POS, PIN_DECK_STARTING_Y_POS)
     pin = BowlingPin(HEADPIN_STARTING_X_POS, HEADPIN_STARTING_Y_POS)
     
-
+    world = World(gravity=(0, 0))
     BowlingBall.containers = (updatable, drawable)
     BowlingPin.containers = (drawable, updatable)
     PinDeck.containers = (drawable)
@@ -47,7 +46,7 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        
+        world.step(1/60, 4)
         
         screen.blit(background, (0, 0))
 
@@ -101,6 +100,7 @@ def main():
         pygame.display.flip()
         milliseconds = clock.tick(60)
         dt = milliseconds / 1000
+        
 
 if __name__ == "__main__":
     main()
